@@ -1,0 +1,16 @@
+feature_a,feature_b,spearman_rho
+nb_dots_hostname,nb_subdomain_labels,1.0
+nb_digits_hostname,ratio_digits_hostname,0.9988255487788721
+query_length,nb_query_params,0.9976803150994042
+nb_digits_url,ratio_digits_url,0.9885370535425815
+path_depth,nb_slash_url,0.9313670252354549
+longest_path_word,avg_path_word_length,0.9250637486679811
+nb_query_params,nb_equal_url,0.9249325027511345
+query_length,nb_equal_url,0.9211967965021641
+nb_subdomain_labels,nb_host_words,0.9046173136106456
+nb_dots_hostname,nb_host_words,0.9046173136106456
+path_length,path_depth,0.8916770063549239
+path_length,nb_path_words,0.8834162381307997
+url_length,nb_path_words,0.8737797033441871
+hostname_length,hostname_entropy,0.861526537799388
+path_depth,nb_path_words,0.8531205668883205

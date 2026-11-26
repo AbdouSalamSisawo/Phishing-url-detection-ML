@@ -1,0 +1,11 @@
+rank_test_score,mean_test_score,std_test_score,params
+1,0.9084288324640653,0.023298743331997548,"{'clf__C': np.float64(3.584985580340472), 'clf__class_weight': None, 'clf__penalty': 'l1'}"
+2,0.9084260084232589,0.023281431448712153,"{'clf__C': np.float64(4.418441521199722), 'clf__class_weight': None, 'clf__penalty': 'l1'}"
+3,0.9084200940289954,0.02340524891439754,"{'clf__C': np.float64(0.3905441275210791), 'clf__class_weight': None, 'clf__penalty': 'l1'}"
+4,0.9083971135448141,0.02330483872140081,"{'clf__C': np.float64(1.9066091638188458), 'clf__class_weight': 'balanced', 'clf__penalty': 'l1'}"
+5,0.9083949203583597,0.023285548056276303,"{'clf__C': np.float64(3.8672288491177444), 'clf__class_weight': 'balanced', 'clf__penalty': 'l1'}"
+6,0.9083859629784236,0.023271171764268163,"{'clf__C': np.float64(4.0428727350273315), 'clf__class_weight': 'balanced', 'clf__penalty': 'l1'}"
+7,0.9083240999745874,0.02332537151454475,"{'clf__C': np.float64(24.658329458549105), 'clf__class_weight': None, 'clf__penalty': 'l1'}"
+8,0.9081690076513473,0.023587245384772294,"{'clf__C': np.float64(4.689400963537685), 'clf__class_weight': 'balanced', 'clf__penalty': 'l2'}"
+9,0.9081408279550848,0.023666972833049766,"{'clf__C': np.float64(12.746711578215052), 'clf__class_weight': None, 'clf__penalty': 'l2'}"
+10,0.9080660288102169,0.023665774706574907,"{'clf__C': np.float64(98.77700294007911), 'clf__class_weight': 'balanced', 'clf__penalty': 'l2'}"

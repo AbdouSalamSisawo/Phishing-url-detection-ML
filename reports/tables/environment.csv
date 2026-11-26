@@ -1,0 +1,13 @@
+component,value
+python,3.12.6
+platform,Windows-11-10.0.26300-SP0
+scikit-learn,1.6.1
+numpy,2.5.5
+pandas,2.3.3
+scipy,1.18.1
+matplotlib,3.10.8
+joblib,1.6.0
+feature schema,2.0.0
+n features,57
+random seed,42
+run started (UTC),2026-11-21 18:35

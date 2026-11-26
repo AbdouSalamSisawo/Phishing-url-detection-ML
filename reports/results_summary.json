@@ -1,0 +1,138 @@
+{
+  "selected_model": "hist_gradient_boosting",
+  "model_version": "3.0.0",
+  "trained_at": "2026-11-21T19:11:26.360693+00:00",
+  "test_metrics": {
+    "accuracy": 0.8867298578199052,
+    "precision": 0.8823529411764706,
+    "recall": 0.8607863974495218,
+    "f1": 0.8714362560516407,
+    "roc_auc": 0.9504763056246699,
+    "pr_auc": 0.9450931307831901,
+    "specificity": 0.9076133447390933,
+    "mcc": 0.7704240108909914,
+    "brier": 0.08393132241877065,
+    "confusion_matrix": {
+      "tn": 1061,
+      "fp": 108,
+      "fn": 131,
+      "tp": 810
+    }
+  },
+  "test_metrics_ci95": {
+    "accuracy": [
+      0.8607772686667842,
+      0.910820373854359
+    ],
+    "precision": [
+      0.8438193936573366,
+      0.9157541398326252
+    ],
+    "recall": [
+      0.8289002481207718,
+      0.8905581423597052
+    ],
+    "specificity": [
+      0.8714535198341457,
+      0.9383830812495483
+    ],
+    "f1": [
+      0.8431978547910558,
+      0.8977041421522111
+    ],
+    "mcc": [
+      0.7193282229054708,
+      0.8138205474506567
+    ],
+    "roc_auc": [
+      0.9340007247804386,
+      0.9639387160750749
+    ],
+    "pr_auc": [
+      0.923760372564764,
+      0.9620385868727205
+    ],
+    "brier": [
+      0.0695420938380253,
+      0.09899523727615002
+    ]
+  },
+  "explainability_cost_pr_auc": 0.0,
+  "best_overall_model": "hist_gradient_boosting",
+  "out_of_source": {
+    "openphish_feed_300": {
+      "description": "Recall on phishing URLs from the OpenPhish community feed (snapshot 2026-10-29). Different source and later collection time than the training data; indicative only, not a benchmark.",
+      "n": 300,
+      "flagged_as_phishing": 270,
+      "recall_proxy": 0.9
+    },
+    "majestic_top_1000": {
+      "description": "False-positive rate on https://<domain> URLs built from the 1,000 most-linked domains in the Majestic Million (snapshot 2026-10-29). Constructed URLs; indicative only.",
+      "n": 1000,
+      "flagged_as_phishing": 13,
+      "false_positive_rate": 0.013
+    }
+  },
+  "leakage": [
+    {
+      "model": "hist_gradient_boosting",
+      "protocol": "random 5-fold",
+      "pr_auc": 0.962387296192691,
+      "f1": 0.8914640211731515,
+      "accuracy": 0.894850871740932,
+      "pr_auc_inflation_vs_grouped": 0.03163399409907652,
+      "f1_inflation_vs_grouped": 0.04273926559522678,
+      "accuracy_inflation_vs_grouped": 0.038639261347365506
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "protocol": "official train/test",
+      "pr_auc": 0.961607257073068,
+      "f1": 0.8977272727272727,
+      "accuracy": 0.9010717230008244,
+      "pr_auc_inflation_vs_grouped": 0.030853954979453535,
+      "f1_inflation_vs_grouped": 0.049002517149348,
+      "accuracy_inflation_vs_grouped": 0.04486011260725786
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "protocol": "domain-grouped 5-fold",
+      "pr_auc": 0.9307533020936145,
+      "f1": 0.8487247555779247,
+      "accuracy": 0.8562116103935665,
+      "pr_auc_inflation_vs_grouped": 0.0,
+      "f1_inflation_vs_grouped": 0.0,
+      "accuracy_inflation_vs_grouped": 0.0
+    },
+    {
+      "model": "logistic_regression",
+      "protocol": "random 5-fold",
+      "pr_auc": 0.9213546156652758,
+      "f1": 0.8187111082824666,
+      "accuracy": 0.830134825014343,
+      "pr_auc_inflation_vs_grouped": 0.023675901697028823,
+      "f1_inflation_vs_grouped": 0.021622585040045883,
+      "accuracy_inflation_vs_grouped": 0.014166354093556932
+    },
+    {
+      "model": "logistic_regression",
+      "protocol": "official train/test",
+      "pr_auc": 0.9219766026442695,
+      "f1": 0.8205278592375367,
+      "accuracy": 0.8318219291014015,
+      "pr_auc_inflation_vs_grouped": 0.02429788867602256,
+      "f1_inflation_vs_grouped": 0.02343933599511594,
+      "accuracy_inflation_vs_grouped": 0.015853458180615454
+    },
+    {
+      "model": "logistic_regression",
+      "protocol": "domain-grouped 5-fold",
+      "pr_auc": 0.8976787139682469,
+      "f1": 0.7970885232424207,
+      "accuracy": 0.8159684709207861,
+      "pr_auc_inflation_vs_grouped": 0.0,
+      "f1_inflation_vs_grouped": 0.0,
+      "accuracy_inflation_vs_grouped": 0.0
+    }
+  ]
+}
