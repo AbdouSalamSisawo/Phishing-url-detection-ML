@@ -1,0 +1,83 @@
+\section{Results: reliability of the scores and of the evaluation}
+\label{sec:results-reliability}
+
+\subsection{Risk bands and calibration}
+\label{sec:results-calibration}
+
+The application maps the phishing probability $p$ to three bands: \emph{likely benign} ($p<0.5$), \emph{suspicious} ($0.5\le p<0.8$) and \emph{high risk} ($p\ge0.8$). It also raises an \emph{uncertain} flag for $0.35\le p\le0.65$. \Cref{tab:risk-bands} checks on the test set whether the bands mean what the interface says. They are empirically ordered: 95.3\% of \emph{high-risk} URLs are phishing, 70.7\% of \emph{suspicious} ones and 11.0\% of \emph{likely-benign} ones. ``Likely benign'' is therefore not ``safe'', and the application's wording says so. The uncertain flag fires on 11.2\% of test URLs. Accuracy is 0.568 inside the band against 0.927 outside it, so the flag carries real information.
+
+The scores are well calibrated: Brier 0.084 and ECE 0.025 (\cref{tab:calibration}, \cref{fig:calibration}). Isotonic recalibration does not improve them (ECE 0.028; Brier 0.083) and changes PR-AUC only in the fourth decimal. None is applied, which also keeps the exact additive explanations of \cref{eq:exact}: a monotone recalibration on top of the model would break that identity.
+
+\begin{table}[t]
+  \centering\small
+  \caption{Validation of the user-facing risk bands on the test set.}
+  \label{tab:risk-bands}
+  \input{tables/tab_risk_bands}
+\end{table}
+
+\begin{table}[t]
+  \centering\small
+  \caption{Calibration on the test set. ECE: expected calibration error, ten equal-width bins.}
+  \label{tab:calibration}
+  \input{tables/tab_calibration}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{fig11_calibration}
+  \caption{Reliability diagram (left) and score distribution by true class (right). Dashed lines mark the band thresholds 0.5 and 0.8; the shaded region is the uncertain band.}
+  \label{fig:calibration}
+\end{figure}
+
+\subsection{How optimistic are common protocols? (RQ3)}
+\label{sec:results-leakage}
+
+We evaluate the selected configuration and logistic regression on the full cleaned corpus under three protocols: random stratified 5-fold CV, which ignores domains and is the most common practice; the dataset's \emph{official} train/test split, after our de-duplication; and domain-grouped stratified 5-fold CV, the protocol used throughout this study. Under random splitting, on average \textbf{49.3\% of validation URLs come from a domain that is also in the training folds}, and the official split shares domains to a similar degree: 48.6\% of its 3,639 test URLs (after de-duplication) come from a domain present in its training part.
+
+\Cref{tab:leakage} shows the consequence. Relative to grouped evaluation, random splits inflate the selected model's PR-AUC by \textbf{+0.032}, its F1 by +0.043 and its accuracy by +0.039. The official split inflates them by +0.031, +0.049 and +0.045. Logistic regression is inflated less (+0.024 PR-AUC): the more flexible the model, the more it gains from memorising domains. The inflation is as large as the differences between the models being compared in \cref{tab:selection}, so it can change which model a study selects. Scores reported on random or official splits of URL corpora should be read as upper bounds.
+
+\begin{table}[t]
+  \centering\small
+  \caption{Leakage study on the full cleaned corpus. ``Inflation'' is the difference from the same model under domain-grouped 5-fold CV.}
+  \label{tab:leakage}
+  \input{tables/tab_leakage}
+\end{table}
+
+\subsection{Robustness to edits that do not change the destination (RQ6)}
+\label{sec:results-robustness}
+
+Three edits leave a link's destination unchanged: adding or removing a leading \texttt{www.}, changing the case of the host, and adding a trailing slash to a home page. We train the selected configuration on the grouped development folds with three feature sets: the 33 features of the previous schema on raw URLs; all 57 features on raw URLs; and the 57 deployed features on canonical URLs. On every fold the validation URLs are edited and re-scored, and the \emph{flip rate} is the share of decisions at 0.5 that change.
+
+The results are in \cref{tab:robustness} and \cref{fig:robustness}. Trained on raw URLs, the model flips \textbf{24.2\%} of its decisions when \texttt{www.} is toggled with the 33 features, and \textbf{26.5\%} with all 57. A trailing slash on a home page flips 11.4\% and 18.8\% respectively. Upper-casing the host flips none in any setting, because the extractor already lower-cases the host. With canonical features \textbf{no decision flips under any of the three edits}, by construction.
+
+Canonicalisation costs 0.006 grouped-CV PR-AUC (0.940 against 0.946). That gap is the part of the raw model's apparent advantage that came from the \texttt{www.} artefact (\cref{tab:class-balance}), and an attacker could exploit it at no cost. A model that relies on the artefact would also fail in deployment, where phishing links can carry \texttt{www.} as easily as legitimate ones. We consider the trade clearly worthwhile.
+
+\begin{table}[t]
+  \centering\small
+  \caption{Robustness to meaning-preserving edits: grouped-CV PR-AUC and the share of development-set decisions that flip after each edit (9,093 edited URLs; trailing slash: 2,642 home pages).}
+  \label{tab:robustness}
+  \input{tables/tab_robustness}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\linewidth]{fig12_robustness_vs_accuracy}
+  \caption{Accuracy versus robustness: grouped-CV PR-AUC against the flip rate under toggling \texttt{www.}.}
+  \label{fig:robustness}
+\end{figure}
+
+\subsection{Generalisation to other sources (RQ4)}
+\label{sec:results-generalisation}
+
+Two probes use sources that played no part in training or selection (\cref{tab:out-of-source}). On \textbf{300 OpenPhish URLs}, a different feed collected at a later time, none of which occurs in the training corpus, the development model flags \textbf{90.7\%} (Wilson 95\% CI 86.8--93.5\%). That is above the in-distribution recall of 0.861. On the \textbf{1,000 most-linked registrable domains} of the Majestic Million, written as \texttt{https://<domain>}, it flags \textbf{1.4\%} (0.8--2.3\%), and 1.0\% of the 720 domains absent from the training corpus. The deployed model, refit on all data (\cref{sec:results-cost}), gives 90.0\% and 1.3\%.
+
+The remaining false positives on Majestic are mostly \emph{genuine login and hosting endpoints of large platforms}: web-mail hosts, user-content and storage hosts, blog-hosting subdomains and validator services. Login vocabulary on an unfamiliar-looking host is exactly what phishing imitates, so these scores should be explained to users rather than presented as verdicts, which is what the application does.
+
+Neither probe is a benchmark. Neither is labelled by hand, the Majestic URLs are constructed home pages rather than observed links, and the OpenPhish sample is small. They do show that performance does not collapse outside the training source.
+
+\begin{table}[t]
+  \centering\small
+  \caption{Out-of-source probes (development model, threshold 0.5). Rates are proxies: OpenPhish URLs are assumed phishing and Majestic domains legitimate.}
+  \label{tab:out-of-source}
+  \input{tables/tab_out_of_source}
+\end{table}
