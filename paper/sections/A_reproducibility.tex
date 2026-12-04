@@ -1,0 +1,36 @@
+\section{Reproducibility}
+\label{app:reproducibility}
+
+\paragraph{Environment.} Python 3.12.6 with scikit-learn 1.6.1, NumPy 2.5.5, pandas 2.3.3, SciPy 1.18.1 and joblib 1.6.0, pinned in \texttt{requirements.txt}. scikit-learn must match the application backend's version, because the exported model is a joblib pickle. All randomness uses seed 42. Feature schema 2.0.0.
+
+\paragraph{Running the study.} \texttt{pip install -r requirements.txt}, then run \texttt{notebooks/threatlens\_phishing\_url\_detection.ipynb} from top to bottom. On the first run the notebook downloads the four data files from their original sources and verifies their SHA-256 digests. A full run takes about 40--50 minutes on an 8-core laptop, most of it hyperparameter search. The notebook also runs on Google Colab. With the environment variable \texttt{THREATLENS\_BACKEND} pointing at the application's \texttt{backend/} folder, it refuses to train if the vendored feature modules differ from the backend's, deploys the four artefacts into it and runs the backend's validator.
+
+\paragraph{From notebook to paper.} Every figure is read from \texttt{reports/figures/}. Every table in the paper is generated from \texttt{reports/tables/*.csv} by \texttt{paper/scripts/make\_tables.py}, and a continuous-integration job fails if the committed tables differ from what the script produces. The repository's test suite checks the extractor's contract (57 documented features; invariance to \texttt{www.}, host case and trailing slash; no network access) and the exactness of explanations for all four explainable model families. It also checks that the committed results are internally consistent: no domain is shared between development and test; the cleaning flow adds up; the confusion matrix reproduces the reported metrics; the summary file agrees with the tables; and the selected model leads repeated CV.
+
+\paragraph{Notebook sections.} \Cref{tab:notebook-map} maps the paper's sections to the notebook's.
+
+\begin{table}[h]
+  \centering\small
+  \caption{Map from the paper to the notebook.}
+  \label{tab:notebook-map}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Paper & Notebook section(s) \\
+    \midrule
+    \Cref{sec:data} Data & \S2 acquisition, \S3 cleaning, \S4 exploratory analysis \\
+    \Cref{sec:method-features} Features & \S5 feature extraction and univariate analysis \\
+    \Cref{sec:method-protocol} Protocol & \S6 experimental protocol \\
+    \Cref{sec:results-comparison,sec:results-tuning} Selection & \S7 comparison, \S8 tuning, \S9 statistics and selection \\
+    \Cref{sec:results-test} Test performance & \S10 held-out evaluation \\
+    \Cref{sec:results-calibration} Calibration & \S11 thresholds, risk bands, calibration \\
+    \Cref{sec:results-leakage} Leakage & \S12 leakage study \\
+    \Cref{sec:results-robustness} Robustness & \S13 meaning-preserving edits \\
+    \Cref{sec:results-generalisation} Generalisation & \S14 out-of-source probes \\
+    \Cref{sec:results-importance,sec:results-exactness} Interpretability & \S15 interpretability \\
+    \Cref{sec:results-ablation} Ablation & \S16 ablation and learning curve \\
+    \Cref{sec:results-errors} Errors & \S17 error analysis \\
+    \Cref{sec:results-cost} Cost and deployment & \S18 cost, \S19 deployment \\
+    \Cref{sec:discussion} Discussion & \S20 findings, limitations, threats to validity \\
+    \bottomrule
+  \end{tabular}
+\end{table}
