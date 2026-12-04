@@ -13,7 +13,7 @@ The data files are **not committed**. Section 2 of the notebook downloads each o
 
 The corpus was compiled by A. Hannousse and S. Yahiouche for *"Towards Benchmark Datasets for Machine Learning Based Website Phishing Detection: An experimental study"* (Engineering Applications of Artificial Intelligence, 2021; arXiv:2010.12847). It combines phishing URLs from public feeds (PhishTank, OpenPhish) with legitimate URLs from crawls of popular sites. The Hugging Face release ships 11,430 URLs, balanced between classes, plus 87 pre-computed features.
 
-**ThreatLens uses only the `url` and `status` columns.** The pre-computed features are discarded on purpose. All features are recomputed from the raw URL with the backend's shared extractor (`backend/app/services/feature_extractor.py`), which is the same code that runs at inference time.
+**ThreatLens uses only the `url` and `status` columns.** The pre-computed features are discarded on purpose. All features are recomputed from the raw URL with the shared extractor in `threatlens_features/feature_extractor.py`, a verbatim copy of the ThreatLens AI backend's `app/services/feature_extractor.py`, which is the code that runs at inference time.
 
 ## Snapshot drift
 
