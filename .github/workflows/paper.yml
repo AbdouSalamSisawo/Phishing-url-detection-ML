@@ -23,6 +23,14 @@ jobs:
           git diff --exit-code -- paper/tables
       - name: Static checks (references, citations, figures, environments)
         run: python paper/scripts/check_latex.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build manuscript.docx (fails on any LaTeX the converter does not handle)
+        working-directory: paper/docx
+        run: |
+          npm ci
+          node build_docx.js
       - name: Build PDF
         uses: xu-cheng/latex-action@v3
         with:
@@ -32,4 +40,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: manuscript
-          path: paper/main.pdf
+          path: |
+            paper/main.pdf
+            paper/manuscript.docx
