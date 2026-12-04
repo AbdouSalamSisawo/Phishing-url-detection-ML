@@ -1,0 +1,10 @@
+\begin{tabular}{lllrrrr}
+\toprule
+Probe & Subset & Proxy for & URLs & Flagged & Rate & Wilson 95\% CI \\
+\midrule
+OpenPhish (all phishing) & all & recall proxy & 300 & 272 & 90.7\% & 86.8--93.5\% \\
+OpenPhish (all phishing) & not in training corpus & recall proxy & 300 & 272 & 90.7\% & 86.8--93.5\% \\
+Majestic top 1,000 (legitimate) & all & false-positive-rate proxy & 1,000 & 14 & 1.4\% & 0.8--2.3\% \\
+Majestic top 1,000 (legitimate) & not in training corpus & false-positive-rate proxy & 720 & 7 & 1.0\% & 0.5--2.0\% \\
+\bottomrule
+\end{tabular}

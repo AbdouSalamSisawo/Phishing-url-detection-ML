@@ -1,0 +1,10 @@
+\begin{tabular}{lrrrrrrr}
+\toprule
+Model & Configs & Default & Tuned & 3$\times$5 CV PR-AUC & Best $-$ model & $t$ & $p_{\text{corr}}$ \\
+\midrule
+Hist.\ gradient boosting & 60 & 0.938 & 0.940 & 0.932 $\pm$ 0.029 & -- & -- & \emph{selected} \\
+Random forest & 40 & 0.928 & 0.932 & 0.925 $\pm$ 0.033 & +0.0067 & 2.18 & 0.047 \\
+Extra trees & 40 & 0.906 & 0.927 & 0.920 $\pm$ 0.033 & +0.0115 & 2.78 & 0.015 \\
+Logistic regression & 30 & 0.908 & 0.908 & 0.901 $\pm$ 0.042 & +0.0305 & 3.28 & 0.005 \\
+\bottomrule
+\end{tabular}

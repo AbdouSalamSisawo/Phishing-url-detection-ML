@@ -1,0 +1,16 @@
+\begin{tabular}{lcrrrrrr}
+\toprule
+Model & Exact expl. & PR-AUC & ROC-AUC & F1 & Acc. & Brier & Fit (s) \\
+\midrule
+Hist.\ gradient boosting & \checkmark & 0.938 $\pm$ 0.017 & 0.936 & 0.849 & 0.851 & 0.101 & 2.85 \\
+Multilayer perceptron &  & 0.931 $\pm$ 0.018 & 0.931 & 0.846 & 0.852 & 0.106 & 4.20 \\
+Random forest & \checkmark & 0.928 $\pm$ 0.020 & 0.927 & 0.844 & 0.847 & 0.111 & 9.95 \\
+Logistic regression & \checkmark & 0.908 $\pm$ 0.026 & 0.907 & 0.802 & 0.817 & 0.125 & 0.37 \\
+Extra trees & \checkmark & 0.906 $\pm$ 0.024 & 0.916 & 0.832 & 0.837 & 0.117 & 10.02 \\
+$k$-nearest neighbours &  & 0.875 $\pm$ 0.022 & 0.881 & 0.781 & 0.795 & 0.141 & 0.07 \\
+Gaussian naive Bayes &  & 0.844 $\pm$ 0.045 & 0.844 & 0.519 & 0.680 & 0.319 & 0.08 \\
+Decision tree &  & 0.713 $\pm$ 0.037 & 0.781 & 0.781 & 0.783 & 0.218 & 0.20 \\
+Red-flag rule (baseline) &  & 0.647 $\pm$ 0.043 & 0.671 & 0.425 & 0.615 & 0.242 & 0.05 \\
+Majority class (baseline) &  & 0.492 $\pm$ 0.063 & 0.500 & 0.239 & 0.448 & 0.552 & 0.02 \\
+\bottomrule
+\end{tabular}

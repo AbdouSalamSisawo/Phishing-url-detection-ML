@@ -1,0 +1,13 @@
+\begin{tabular}{llrrrrr}
+\toprule
+Model & Protocol & PR-AUC & Inflation & F1 & Inflation & Acc. \\
+\midrule
+Hist.\ gradient boosting & random 5-fold & 0.962 & +0.032 & 0.891 & +0.043 & 0.895 \\
+Hist.\ gradient boosting & official train/test & 0.962 & +0.031 & 0.898 & +0.049 & 0.901 \\
+Hist.\ gradient boosting & domain-grouped 5-fold & 0.931 & -- & 0.849 & -- & 0.856 \\
+\midrule
+Logistic regression & random 5-fold & 0.921 & +0.024 & 0.819 & +0.022 & 0.830 \\
+Logistic regression & official train/test & 0.922 & +0.024 & 0.821 & +0.023 & 0.832 \\
+Logistic regression & domain-grouped 5-fold & 0.898 & -- & 0.797 & -- & 0.816 \\
+\bottomrule
+\end{tabular}
