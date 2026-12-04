@@ -1,0 +1,11 @@
+{
+  "name": "manuscript-docx",
+  "private": true,
+  "description": "Builds paper/manuscript.docx from the LaTeX sections, generated tables, figures and references.bib",
+  "scripts": {
+    "build": "node build_docx.js"
+  },
+  "dependencies": {
+    "docx": "^9.5.0"
+  }
+}

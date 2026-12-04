@@ -3,3 +3,4 @@
 *.parquet binary
 *.joblib binary
 *.pdf binary
+*.docx binary
