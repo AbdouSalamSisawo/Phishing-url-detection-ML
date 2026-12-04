@@ -1,0 +1,83 @@
+\section{Results: model selection and held-out performance}
+\label{sec:results-selection}
+
+\subsection{Model comparison (RQ2)}
+\label{sec:results-comparison}
+
+\Cref{tab:default-models} and \cref{fig:default-models} compare all candidates with default hyperparameters on the grouped development folds. Histogram gradient boosting leads (PR-AUC 0.938), followed by the multilayer perceptron (0.931), random forest (0.928), logistic regression (0.908) and extra trees (0.906). The single decision tree (0.713) and the red-flag rule (0.647) fall far behind. Hand-written heuristics, it seems, are not competitive with learned combinations of the same signals. The red-flag rule is precise when it fires (precision 0.89) but misses two thirds of phishing (recall 0.33).
+
+\begin{table}[t]
+  \centering\small
+  \caption{Default-configuration comparison under 5-fold domain-grouped CV on the development set (mean; PR-AUC with standard deviation over folds). ``Exact expl.'' marks models whose predictions the application can decompose exactly.}
+  \label{tab:default-models}
+  \input{tables/tab_default_models}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{fig06_default_model_comparison}
+  \caption{Default-configuration comparison under domain-grouped CV.}
+  \label{fig:default-models}
+\end{figure}
+
+\subsection{Tuning and selection}
+\label{sec:results-tuning}
+
+Tuning helps extra trees most (+0.021 PR-AUC on the tuning folds) and logistic regression least (+0.0004). Under $3\times5$ repeated grouped CV (\cref{tab:selection}, \cref{fig:tuned}), gradient boosting ranks first (0.932), ahead of random forest (0.925), extra trees (0.920) and logistic regression (0.901). Its lead is \textbf{statistically significant against every other family}: corrected $p = 0.047$, $0.015$ and $0.005$. Logistic regression is 0.031 behind and significantly worse, so the simplicity clause of the selection rule does not apply, and the rule selects gradient boosting (hyperparameters in \cref{tab:hyperparameters}).
+
+Since the application decomposes gradient-boosted trees exactly (\cref{sec:method-explanations}), the best model is also eligible, and \textbf{the explainability cost is zero}. In the previous model generation (feature schema 1.1.0), before the boosting decomposition existed, gradient boosting was ineligible. The same rule then selected extra trees, 0.009 PR-AUC behind gradient boosting. Extending exact explanations to boosting is what removed that trade-off.
+
+\begin{table}[t]
+  \centering\small
+  \caption{Tuning and selection. ``Default'' and ``Tuned'' are 5-fold grouped-CV PR-AUC; the repeated-CV column is the mean $\pm$ standard deviation over 15 paired folds. The last three columns are the Nadeau--Bengio corrected resampled $t$-test against the selected model.}
+  \label{tab:selection}
+  \input{tables/tab_selection}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \begin{minipage}[c]{0.62\linewidth}
+    \includegraphics[width=\linewidth]{fig07_tuned_models_repeated_cv}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.34\linewidth}\small
+    \input{tables/tab_hyperparameters}
+  \end{minipage}
+  \caption{Left: PR-AUC of the tuned models over $3\times5$ repeated grouped CV. Right: selected hyperparameters of the histogram gradient-boosting classifier.}
+  \label{fig:tuned}
+  \label{tab:hyperparameters}
+\end{figure}
+
+\subsection{Held-out test performance (RQ1)}
+\label{sec:results-test}
+
+The selected configuration was refit on the full development set and evaluated \emph{once} on the 2,110 test URLs from 1,288 unseen domains (\cref{tab:test-metrics}, \cref{fig:test}). It reaches \textbf{PR-AUC 0.945} (95\% cluster-bootstrap CI 0.924--0.962) and ROC-AUC 0.950 (0.934--0.964). At the deployed threshold of 0.5, accuracy is 0.887, precision 0.882, recall 0.861 and specificity 0.908 (MCC 0.770). The confusion matrix (TN 1,061, FP 108, FN 131, TP 810) shows that the two error types are nearly balanced.
+
+The threshold sweep is flat near its optimum. The F1-maximising threshold of 0.42 gives F1 0.881 (precision 0.860, recall 0.903), against 0.871 at 0.5. The right threshold depends on the deployment base rate and on the cost of each kind of error, which a balanced corpus cannot measure, so the application keeps 0.5 (\cref{sec:discussion}).
+
+\Cref{tab:all-models-test} reports all tuned families on the same test set for transparency. On this single partition, the three tree ensembles are indistinguishable in PR-AUC: random forest scores 0.9452 against 0.9451 for gradient boosting, well inside each other's confidence intervals. Selection was made on repeated cross-validation, which averages over 15 partitions, and \emph{not} on this table. The test set confirms that the selected model performs as cross-validation predicted (0.945 against a CV estimate of 0.932). It does not show that gradient boosting is better than random forest on unseen data. Gradient boosting does have the best calibration (Brier 0.084 against 0.093) and the fewest false positives (108 against 123).
+
+\begin{table}[t]
+  \centering\small
+  \caption{Selected model on the domain-disjoint test set (2,110 URLs, 1,288 domains), threshold 0.5. Intervals: cluster bootstrap over domains, 2,000 replicates.}
+  \label{tab:test-metrics}
+  \input{tables/tab_test_metrics}
+\end{table}
+
+\begin{table}[t]
+  \centering\small
+  \caption{All tuned families and the red-flag rule on the test set, for transparency ($^\star$: selected by the pre-registered rule on cross-validation). Threshold 0.5.}
+  \label{tab:all-models-test}
+  \input{tables/tab_all_models_test}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \begin{minipage}[c]{0.30\linewidth}
+    \includegraphics[width=\linewidth]{fig08_confusion_matrix}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.68\linewidth}
+    \includegraphics[width=\linewidth]{fig09_roc_pr_curves}
+  \end{minipage}
+  \caption{Held-out test set: confusion matrix at threshold 0.5 (left), ROC and precision--recall curves (right).}
+  \label{fig:test}
+\end{figure}
