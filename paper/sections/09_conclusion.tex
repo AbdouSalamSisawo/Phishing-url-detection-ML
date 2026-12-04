@@ -1,0 +1,8 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We studied phishing detection from the URL string alone under two requirements of a real application: exact per-URL explanations, and invariance to edits that do not change a link's destination. The evaluation kept every registrable domain on one side of the split. On 2,110 URLs from unseen domains, a tuned histogram gradient-boosting classifier reaches PR-AUC 0.945 (0.924--0.962) with well-calibrated scores. It is significantly better than every other model family, and an expected-value path decomposition explains it exactly, so requiring exact explanations costs no accuracy.
+
+Three findings concern how URL classifiers are evaluated. Random and official splits of the corpus put about half of the evaluation URLs on domains seen in training and inflate PR-AUC by about 0.03, as much as the gaps between competing models. A \texttt{www.} crawl artefact lets raw-URL models flip a quarter of their decisions under a free edit, and canonical features remove it. On sources the model never saw, it still flags nine in ten fresh phishing URLs while flagging about one in a hundred popular legitimate domains.
+
+The main open problem is short look-alike domains that contain no suspicious vocabulary. Future work should add brand-similarity features for look-alike domains, recent and multi-source labelled data, the full Public Suffix List, base-rate-aware threshold selection and a broader adversarial evaluation. Where privacy allows, optional reputation signals that never reveal the user's query could be added. The notebook, the vendored feature extractor, all tables and figures, and the tests that check their consistency are public, so each of these extensions can be evaluated under the same protocol.
