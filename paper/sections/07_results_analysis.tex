@@ -1,0 +1,132 @@
+\section{Results: what the model uses and where it fails (RQ5)}
+\label{sec:results-analysis}
+
+\subsection{Univariate signals}
+\label{sec:results-univariate}
+
+No single feature separates the classes well. Of the 57 features, 8 have a medium effect (Cliff's $|\delta|\ge0.33$), 16 a small one and 33 a negligible one. None reaches a large effect (\cref{tab:univariate}, \cref{fig:effects}). The strongest univariate signals are the number of dots and digits in the URL, followed by host-structure and word features. HTTPS use has a negligible effect ($\delta=-0.11$), in line with \cref{sec:data-eda}.
+
+Several feature pairs are near-duplicates. For example, the number of dots in the hostname and the number of subdomain labels have $\rho=1.0$ on this corpus, and query length and the number of query parameters $\rho=0.998$. Trees tolerate this redundancy, but it spreads importance across correlated features (\cref{sec:results-importance}). At the other extreme, credentials in the URL, executable downloads, URL shorteners and the \texttt{@} symbol almost never occur in this corpus. The model has had little opportunity to learn them, even though they are classic phishing signals.
+
+\begin{table}[t]
+  \centering\small
+  \caption{The 12 features with the largest univariate effect (Cliff's $|\delta|$). All are significant after Bonferroni correction for 57 tests. MI: mutual information with the label (nats).}
+  \label{tab:univariate}
+  \input{tables/tab_univariate}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \begin{minipage}[c]{0.49\linewidth}
+    \includegraphics[width=\linewidth]{fig04_feature_effect_sizes}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.49\linewidth}
+    \includegraphics[width=\linewidth]{fig05_feature_correlation}
+  \end{minipage}
+  \caption{Univariate effect sizes (left) and Spearman correlations between features (right).}
+  \label{fig:effects}
+\end{figure}
+
+\subsection{Global importance}
+\label{sec:results-importance}
+
+Permutation importance on the test set (\cref{tab:importance}, \cref{fig:importance}) is led by the number of slashes, the count of suspicious tokens, the number of dots, the longest word in the path, a common top-level domain and the number of hyphens. Partial dependence (\cref{fig:pdp}) shows mostly monotone effects: more slashes and suspicious tokens push towards phishing, and a common TLD pushes towards legitimate. Permutation importance understates features that have a near-duplicate, because the model can use the copy while one of them is shuffled. The family-level ablation below is the more reliable account.
+
+\begin{table}[t]
+  \centering\small
+  \caption{Top 10 features by permutation importance on the test set (mean $\pm$ standard deviation of the PR-AUC drop over 20 shuffles).}
+  \label{tab:importance}
+  \input{tables/tab_importance}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.8\linewidth]{fig13_permutation_importance}
+  \caption{Permutation importance on the test set.}
+  \label{fig:importance}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig14_partial_dependence}
+  \caption{Partial dependence of the predicted phishing probability on the four most important features.}
+  \label{fig:pdp}
+\end{figure}
+
+\subsection{Exactness of local explanations}
+\label{sec:results-exactness}
+
+On 500 test URLs, the log-odds path decomposition of \cref{sec:method-explanations} reproduces \texttt{predict\_proba} with a maximum absolute error of \textbf{0.0}, and every contribution set passed the application's $10^{-6}$ check. A full explanation takes about 25\,ms (\cref{tab:cost}). \Cref{fig:local} shows explanations for individual test URLs. The repository's tests check the same property on fixture models of all four explainable families. They also check that boosting contributions average to zero over the training data, as \cref{eq:expected} implies.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig15_local_explanations}
+  \caption{Exact local explanations for test URLs: per-feature contributions in log-odds; positive values push towards phishing.}
+  \label{fig:local}
+\end{figure}
+
+\subsection{Ablation and learning curve}
+\label{sec:results-ablation}
+
+\Cref{tab:ablation} and \cref{fig:ablation} show that \textbf{character composition} is the family the model can least do without. Removing it costs 0.017 PR-AUC, and on its own it reaches 0.896. The curated lexicons are the second most important family when removed (0.010) but weak on their own (0.617): they matter for the URLs that contain lexicon terms and are silent elsewhere. Every family adds something; length features add the least (0.002).
+
+The learning curve (\cref{tab:learning-curve}, \cref{fig:learning-curve}) still rises slowly: validation PR-AUC goes from 0.903 with 708 training URLs to 0.930 with 2.8k and 0.938 with 7.1k. Training PR-AUC stays above 0.99. More data from the same source would help a little, but more \emph{diverse} data would probably help more.
+
+\begin{table}[t]
+  \centering\small
+  \caption{Feature-family ablation of the selected configuration under grouped CV on the development set (full model: 0.940).}
+  \label{tab:ablation}
+  \input{tables/tab_ablation}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \begin{minipage}[c]{0.56\linewidth}
+    \includegraphics[width=\linewidth]{fig16_feature_group_ablation}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.42\linewidth}
+    \includegraphics[width=\linewidth]{fig17_learning_curve}
+  \end{minipage}
+  \caption{Feature-family ablation (left) and learning curve (right), grouped CV on the development set.}
+  \label{fig:ablation}
+  \label{fig:learning-curve}
+\end{figure}
+
+\begin{table}[t]
+  \centering\small
+  \caption{Learning curve: PR-AUC by number of training URLs (grouped CV on the development set).}
+  \label{tab:learning-curve}
+  \input{tables/tab_learning_curve}
+\end{table}
+
+\subsection{Error analysis}
+\label{sec:results-errors}
+
+\Cref{tab:errors} breaks the test errors down by segment; segments with fewer than 30 URLs of a class are not reported for that class.
+
+\paragraph{Short look-alike domains are the main failure mode.} Misses concentrate in the shortest URLs: the false-negative rate is \textbf{41.0\%} in the shortest length quartile against 2.8\% in the longest. The most confident misses are bare look-alike domains such as \texttt{hxxps://google-apps[.]cz/}, \texttt{hxxps://jagex[.]nu} and \texttt{hxxps://cdek[.]center}. These URLs contain no suspicious vocabulary, and the largest contribution pushing them towards \emph{benign} is precisely that absence ($\phi\approx-2.6$ log-odds for the suspicious-token count). A model that sees only the URL cannot know which brand a short, clean domain imitates. Brand-similarity features aimed at typo- and combosquatting \citep{szurdi2014,kintis2017} are the obvious next step.
+
+\paragraph{False alarms} are mostly long, legitimate application URLs with form or login vocabulary and server page extensions, for example \texttt{.../Login[.]aspx?redir=/default[.]aspx}. Long path words and dots push them towards phishing.
+
+\paragraph{HTTPS does not protect.} Missed phishing is as common on HTTPS as on HTTP (FNR 13.4\% against 14.1\%). HTTPS does halve the false-positive rate on legitimate URLs (6.0\% against 12.3\%). This asymmetry is consistent with HTTPS being common on legitimate sites without being rare on phishing ones.
+
+\begin{table}[t]
+  \centering\small
+  \caption{Error rates by URL segment on the test set. FPR among legitimate URLs, FNR among phishing URLs; ``--'': fewer than 30 URLs of that class.}
+  \label{tab:errors}
+  \input{tables/tab_errors}
+\end{table}
+
+\subsection{Computational cost and deployment}
+\label{sec:results-cost}
+
+The model is small and fast (\cref{tab:cost}). Training on the development set takes about 6\,s on all cores. The serialised model is 0.6\,MB. Feature extraction plus prediction takes 15\,ms (median; 25\,ms at the 95th percentile), and an exact explanation 25\,ms (44\,ms), both single-threaded, the way the API serves one request.
+
+For deployment, the selected configuration is refit on all 11,203 cleaned URLs (development and test). This is standard practice: the test metrics above estimate the performance of the procedure, and the final fit gains 20\% more data. The notebook exports four artefacts (model, metadata, metrics and feature schema) and runs the application's own validator, which loads them with the same code the API uses at startup and refuses to serve a model whose feature schema does not match. The out-of-source probes are re-run on the deployed model (\cref{sec:results-generalisation}), because those are the numbers the application displays.
+
+\begin{table}[t]
+  \centering\small
+  \caption{Computational cost (single CPU core unless stated).}
+  \label{tab:cost}
+  \input{tables/tab_cost}
+\end{table}
