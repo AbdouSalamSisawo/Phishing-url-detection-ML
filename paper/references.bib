@@ -1,0 +1,369 @@
+% References for the manuscript.
+% VERIFY BEFORE SUBMISSION: only hannousse2021 has been checked against arXiv metadata (2026-11-18).
+% The rest were compiled during drafting; check DOI, volume and pages against each publisher's record.
+
+% ---------------------------------------------------------------- data
+@article{hannousse2021,
+  author  = {Hannousse, Abdelhakim and Yahiouche, Salima},
+  title   = {Towards benchmark datasets for machine learning based website phishing detection: An experimental study},
+  journal = {Engineering Applications of Artificial Intelligence},
+  volume  = {104},
+  pages   = {104347},
+  year    = {2021},
+  doi     = {10.1016/j.engappai.2021.104347},
+  note    = {arXiv:2010.12847. Data redistributed as \texttt{pirocheto/phishing-url} on Hugging Face (CC-BY-4.0)}
+}
+@misc{openphish,
+  author       = {{OpenPhish}},
+  title        = {{OpenPhish} community phishing feed},
+  howpublished = {\url{https://openphish.com/feed.txt}},
+  note         = {Snapshot retrieved 2026-10-29}
+}
+@misc{majestic,
+  author       = {{Majestic}},
+  title        = {The {Majestic Million}},
+  howpublished = {\url{https://majestic.com/reports/majestic-million}},
+  note         = {Snapshot retrieved 2026-10-29}
+}
+@misc{publicsuffix,
+  author       = {{Mozilla Foundation}},
+  title        = {Public Suffix List},
+  howpublished = {\url{https://publicsuffix.org}}
+}
+
+% ---------------------------------------------------------------- phishing and malicious-URL detection
+@inproceedings{garera2007,
+  author    = {Garera, Sujata and Provos, Niels and Chew, Monica and Rubin, Aviel D.},
+  title     = {A framework for detection and measurement of phishing attacks},
+  booktitle = {Proceedings of the 2007 ACM Workshop on Recurring Malcode (WORM)},
+  pages     = {1--8},
+  year      = {2007}
+}
+@inproceedings{ma2009,
+  author    = {Ma, Justin and Saul, Lawrence K. and Savage, Stefan and Voelker, Geoffrey M.},
+  title     = {Beyond blacklists: Learning to detect malicious web sites from suspicious {URLs}},
+  booktitle = {Proceedings of the 15th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining},
+  pages     = {1245--1254},
+  year      = {2009}
+}
+@inproceedings{whittaker2010,
+  author    = {Whittaker, Colin and Ryner, Brian and Nazif, Marria},
+  title     = {Large-scale automatic classification of phishing pages},
+  booktitle = {Network and Distributed System Security Symposium (NDSS)},
+  year      = {2010}
+}
+@inproceedings{verma2015,
+  author    = {Verma, Rakesh and Dyer, Keith},
+  title     = {On the character of phishing {URLs}: Accurate and robust statistical learning classifiers},
+  booktitle = {Proceedings of the 5th ACM Conference on Data and Application Security and Privacy (CODASPY)},
+  pages     = {111--122},
+  year      = {2015}
+}
+@misc{sahoo2017,
+  author        = {Sahoo, Doyen and Liu, Chenghao and Hoi, Steven C. H.},
+  title         = {Malicious {URL} detection using machine learning: A survey},
+  year          = {2017},
+  eprint        = {1701.07179},
+  archivePrefix = {arXiv}
+}
+@inproceedings{bahnsen2017,
+  author    = {Bahnsen, Alejandro Correa and Bohorquez, Eduardo Contreras and Villegas, Sergio and Vargas, Javier and Gonz{\'a}lez, Fabio A.},
+  title     = {Classifying phishing {URLs} using recurrent neural networks},
+  booktitle = {2017 APWG Symposium on Electronic Crime Research (eCrime)},
+  pages     = {1--8},
+  year      = {2017}
+}
+@misc{le2018urlnet,
+  author        = {Le, Hung and Pham, Quang and Sahoo, Doyen and Hoi, Steven C. H.},
+  title         = {{URLNet}: Learning a {URL} representation with deep learning for malicious {URL} detection},
+  year          = {2018},
+  eprint        = {1802.03162},
+  archivePrefix = {arXiv}
+}
+@article{sahingoz2019,
+  author  = {Sahingoz, Ozgur Koray and Buber, Ebubekir and Demir, Onder and Diri, Banu},
+  title   = {Machine learning based phishing detection from {URLs}},
+  journal = {Expert Systems with Applications},
+  volume  = {117},
+  pages   = {345--357},
+  year    = {2019}
+}
+@inproceedings{oest2020,
+  author    = {Oest, Adam and Zhang, Penghui and Wardman, Brad and Nunes, Eric and Burgis, Jakub and Zand, Ali and Thomas, Kurt and Doup{\'e}, Adam and Ahn, Gail-Joon},
+  title     = {Sunrise to sunset: Analyzing the end-to-end life cycle and effectiveness of phishing attacks at scale},
+  booktitle = {29th USENIX Security Symposium},
+  pages     = {361--377},
+  year      = {2020}
+}
+@inproceedings{szurdi2014,
+  author    = {Szurdi, Janos and Kocso, Balazs and Cseh, Gabor and Spring, Jonathan and Felegyhazi, Mark and Kanich, Chris},
+  title     = {The long ``taile'' of typosquatting domain names},
+  booktitle = {23rd USENIX Security Symposium},
+  pages     = {191--206},
+  year      = {2014}
+}
+@inproceedings{kintis2017,
+  author    = {Kintis, Panagiotis and Miramirkhani, Najmeh and Lever, Charles and Chen, Yizheng and Romero-G{\'o}mez, Roza and Pitropakis, Nikolaos and Nikiforakis, Nick and Antonakakis, Manos},
+  title     = {Hiding in plain sight: A longitudinal study of combosquatting abuse},
+  booktitle = {Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security (CCS)},
+  pages     = {569--586},
+  year      = {2017}
+}
+
+% ---------------------------------------------------------------- evaluation methodology and pitfalls
+@article{axelsson2000,
+  author  = {Axelsson, Stefan},
+  title   = {The base-rate fallacy and the difficulty of intrusion detection},
+  journal = {ACM Transactions on Information and System Security},
+  volume  = {3},
+  number  = {3},
+  pages   = {186--205},
+  year    = {2000}
+}
+@article{kaufman2012,
+  author  = {Kaufman, Shachar and Rosset, Saharon and Perlich, Claudia and Stitelman, Ori},
+  title   = {Leakage in data mining: Formulation, detection, and avoidance},
+  journal = {ACM Transactions on Knowledge Discovery from Data},
+  volume  = {6},
+  number  = {4},
+  pages   = {1--21},
+  year    = {2012}
+}
+@inproceedings{arp2022,
+  author    = {Arp, Daniel and Quiring, Erwin and Pendlebury, Feargus and Warnecke, Alexander and Pierazzi, Fabio and Wressnegger, Christian and Cavallaro, Lorenzo and Rieck, Konrad},
+  title     = {Dos and don'ts of machine learning in computer security},
+  booktitle = {31st USENIX Security Symposium},
+  pages     = {3971--3988},
+  year      = {2022}
+}
+@article{kapoor2023,
+  author  = {Kapoor, Sayash and Narayanan, Arvind},
+  title   = {Leakage and the reproducibility crisis in machine-learning-based science},
+  journal = {Patterns},
+  volume  = {4},
+  number  = {9},
+  pages   = {100804},
+  year    = {2023}
+}
+@inproceedings{apruzzese2023,
+  author    = {Apruzzese, Giovanni and Anderson, Hyrum S. and Dambra, Savino and Freeman, David and Pierazzi, Fabio and Roundy, Kevin},
+  title     = {``{Real} attackers don't compute gradients'': Bridging the gap between adversarial {ML} research and practice},
+  booktitle = {IEEE Conference on Secure and Trustworthy Machine Learning (SaTML)},
+  pages     = {339--364},
+  year      = {2023}
+}
+@inproceedings{davis2006,
+  author    = {Davis, Jesse and Goadrich, Mark},
+  title     = {The relationship between precision-recall and {ROC} curves},
+  booktitle = {Proceedings of the 23rd International Conference on Machine Learning (ICML)},
+  pages     = {233--240},
+  year      = {2006}
+}
+@article{saito2015,
+  author  = {Saito, Takaya and Rehmsmeier, Marc},
+  title   = {The precision-recall plot is more informative than the {ROC} plot when evaluating binary classifiers on imbalanced datasets},
+  journal = {PLoS ONE},
+  volume  = {10},
+  number  = {3},
+  pages   = {e0118432},
+  year    = {2015}
+}
+@article{dietterich1998,
+  author  = {Dietterich, Thomas G.},
+  title   = {Approximate statistical tests for comparing supervised classification learning algorithms},
+  journal = {Neural Computation},
+  volume  = {10},
+  number  = {7},
+  pages   = {1895--1923},
+  year    = {1998}
+}
+@article{nadeau2003,
+  author  = {Nadeau, Claude and Bengio, Yoshua},
+  title   = {Inference for the generalization error},
+  journal = {Machine Learning},
+  volume  = {52},
+  number  = {3},
+  pages   = {239--281},
+  year    = {2003}
+}
+@article{bergstra2012,
+  author  = {Bergstra, James and Bengio, Yoshua},
+  title   = {Random search for hyper-parameter optimization},
+  journal = {Journal of Machine Learning Research},
+  volume  = {13},
+  pages   = {281--305},
+  year    = {2012}
+}
+@book{efron1993,
+  author    = {Efron, Bradley and Tibshirani, Robert J.},
+  title     = {An Introduction to the Bootstrap},
+  publisher = {Chapman \& Hall},
+  year      = {1993}
+}
+@article{field2007,
+  author  = {Field, Christopher A. and Welsh, Alan H.},
+  title   = {Bootstrapping clustered data},
+  journal = {Journal of the Royal Statistical Society: Series B (Statistical Methodology)},
+  volume  = {69},
+  number  = {3},
+  pages   = {369--390},
+  year    = {2007}
+}
+@article{wilson1927,
+  author  = {Wilson, Edwin B.},
+  title   = {Probable inference, the law of succession, and statistical inference},
+  journal = {Journal of the American Statistical Association},
+  volume  = {22},
+  number  = {158},
+  pages   = {209--212},
+  year    = {1927}
+}
+@article{mann1947,
+  author  = {Mann, Henry B. and Whitney, Donald R.},
+  title   = {On a test of whether one of two random variables is stochastically larger than the other},
+  journal = {The Annals of Mathematical Statistics},
+  volume  = {18},
+  number  = {1},
+  pages   = {50--60},
+  year    = {1947}
+}
+@article{cliff1993,
+  author  = {Cliff, Norman},
+  title   = {Dominance statistics: Ordinal analyses to answer ordinal questions},
+  journal = {Psychological Bulletin},
+  volume  = {114},
+  number  = {3},
+  pages   = {494--509},
+  year    = {1993}
+}
+@inproceedings{romano2006,
+  author    = {Romano, Jeanine and Kromrey, Jeffrey D. and Coraggio, Jesse and Skowronek, Jeff},
+  title     = {Appropriate statistics for ordinal level data: Should we really be using t-test and {Cohen's d} for evaluating group differences on the {NSSE} and other surveys?},
+  booktitle = {Annual Meeting of the Florida Association of Institutional Research},
+  year      = {2006}
+}
+
+% ---------------------------------------------------------------- calibration
+@inproceedings{zadrozny2002,
+  author    = {Zadrozny, Bianca and Elkan, Charles},
+  title     = {Transforming classifier scores into accurate multiclass probability estimates},
+  booktitle = {Proceedings of the 8th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining},
+  pages     = {694--699},
+  year      = {2002}
+}
+@inproceedings{niculescu2005,
+  author    = {Niculescu-Mizil, Alexandru and Caruana, Rich},
+  title     = {Predicting good probabilities with supervised learning},
+  booktitle = {Proceedings of the 22nd International Conference on Machine Learning (ICML)},
+  pages     = {625--632},
+  year      = {2005}
+}
+@inproceedings{naeini2015,
+  author    = {Naeini, Mahdi Pakdaman and Cooper, Gregory F. and Hauskrecht, Milos},
+  title     = {Obtaining well calibrated probabilities using {Bayesian} binning},
+  booktitle = {Proceedings of the 29th AAAI Conference on Artificial Intelligence},
+  pages     = {2901--2907},
+  year      = {2015}
+}
+@inproceedings{guo2017,
+  author    = {Guo, Chuan and Pleiss, Geoff and Sun, Yu and Weinberger, Kilian Q.},
+  title     = {On calibration of modern neural networks},
+  booktitle = {Proceedings of the 34th International Conference on Machine Learning (ICML)},
+  series    = {PMLR},
+  volume    = {70},
+  pages     = {1321--1330},
+  year      = {2017}
+}
+
+% ---------------------------------------------------------------- learners and software
+@article{pedregosa2011,
+  author  = {Pedregosa, Fabian and Varoquaux, Ga{\"e}l and Gramfort, Alexandre and Michel, Vincent and Thirion, Bertrand and Grisel, Olivier and Blondel, Mathieu and Prettenhofer, Peter and Weiss, Ron and Dubourg, Vincent and Vanderplas, Jake and Passos, Alexandre and Cournapeau, David and Brucher, Matthieu and Perrot, Matthieu and Duchesnay, {\'E}douard},
+  title   = {Scikit-learn: Machine learning in {Python}},
+  journal = {Journal of Machine Learning Research},
+  volume  = {12},
+  pages   = {2825--2830},
+  year    = {2011}
+}
+@article{breiman2001,
+  author  = {Breiman, Leo},
+  title   = {Random forests},
+  journal = {Machine Learning},
+  volume  = {45},
+  number  = {1},
+  pages   = {5--32},
+  year    = {2001}
+}
+@article{geurts2006,
+  author  = {Geurts, Pierre and Ernst, Damien and Wehenkel, Louis},
+  title   = {Extremely randomized trees},
+  journal = {Machine Learning},
+  volume  = {63},
+  number  = {1},
+  pages   = {3--42},
+  year    = {2006}
+}
+@article{friedman2001,
+  author  = {Friedman, Jerome H.},
+  title   = {Greedy function approximation: A gradient boosting machine},
+  journal = {The Annals of Statistics},
+  volume  = {29},
+  number  = {5},
+  pages   = {1189--1232},
+  year    = {2001}
+}
+@inproceedings{ke2017,
+  author    = {Ke, Guolin and Meng, Qi and Finley, Thomas and Wang, Taifeng and Chen, Wei and Ma, Weidong and Ye, Qiwei and Liu, Tie-Yan},
+  title     = {{LightGBM}: A highly efficient gradient boosting decision tree},
+  booktitle = {Advances in Neural Information Processing Systems 30 (NeurIPS)},
+  pages     = {3146--3154},
+  year      = {2017}
+}
+
+% ---------------------------------------------------------------- interpretability
+@article{rudin2019,
+  author  = {Rudin, Cynthia},
+  title   = {Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead},
+  journal = {Nature Machine Intelligence},
+  volume  = {1},
+  number  = {5},
+  pages   = {206--215},
+  year    = {2019}
+}
+@inproceedings{ribeiro2016,
+  author    = {Ribeiro, Marco Tulio and Singh, Sameer and Guestrin, Carlos},
+  title     = {``{Why} should {I} trust you?'': Explaining the predictions of any classifier},
+  booktitle = {Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining},
+  pages     = {1135--1144},
+  year      = {2016}
+}
+@inproceedings{lundberg2017,
+  author    = {Lundberg, Scott M. and Lee, Su-In},
+  title     = {A unified approach to interpreting model predictions},
+  booktitle = {Advances in Neural Information Processing Systems 30 (NeurIPS)},
+  pages     = {4765--4774},
+  year      = {2017}
+}
+@article{lundberg2020,
+  author  = {Lundberg, Scott M. and Erion, Gabriel and Chen, Hugh and DeGrave, Alex and Prutkin, Jordan M. and Nair, Bala and Katz, Ronit and Himmelfarb, Jonathan and Bansal, Nisha and Lee, Su-In},
+  title   = {From local explanations to global understanding with explainable {AI} for trees},
+  journal = {Nature Machine Intelligence},
+  volume  = {2},
+  number  = {1},
+  pages   = {56--67},
+  year    = {2020}
+}
+@misc{saabas2014,
+  author       = {Saabas, Ando},
+  title        = {Interpreting random forests},
+  howpublished = {Blog post and the \texttt{treeinterpreter} package, \url{https://github.com/andosa/treeinterpreter}},
+  year         = {2014}
+}
+@article{fisher2019,
+  author  = {Fisher, Aaron and Rudin, Cynthia and Dominici, Francesca},
+  title   = {All models are wrong, but many are useful: Learning a variable's importance by studying an entire class of prediction models simultaneously},
+  journal = {Journal of Machine Learning Research},
+  volume  = {20},
+  number  = {177},
+  pages   = {1--81},
+  year    = {2019}
+}
