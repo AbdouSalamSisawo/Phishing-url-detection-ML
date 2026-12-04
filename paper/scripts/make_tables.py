@@ -246,7 +246,29 @@ def cost():
     write("tab_cost", "lr", ["Quantity", "Value"], rows)
 
 
+def feature_list():
+    """All 57 features (appendix), as a longtable that can break across pages."""
+    tax = read("t06_feature_taxonomy")
+    uni = read("t07_univariate_feature_analysis").set_index("feature")
+    lines = ["\\begin{longtable}{@{}rp{4.1cm}p{8.3cm}r@{}}",
+             "\\caption{The 57 lexical features of schema 2.0.0, computed on the canonical URL, with their univariate "
+             "effect size (Cliff's $\\delta$; positive: more typical of phishing).}\\label{tab:feature-list}\\\\",
+             "\\toprule", "\\# & Feature & Description & $\\delta$ \\\\", "\\midrule", "\\endfirsthead",
+             "\\toprule", "\\# & Feature & Description & $\\delta$ \\\\", "\\midrule", "\\endhead",
+             "\\bottomrule", "\\endfoot"]
+    group = None
+    for i, r in enumerate(tax.itertuples(), 1):
+        if r.group != group:
+            group = r.group
+            lines.append(f"\\multicolumn{{4}}{{@{{}}l}}{{\\emph{{{tex(group.capitalize())}}}}} \\\\")
+        lines.append(f"{i} & {code(r.feature)} & {tex(r.description)} & {uni.loc[r.feature, 'cliffs_delta']:+.2f} \\\\")
+    lines += ["\\end{longtable}", ""]
+    (OUT / "tab_feature_list.tex").write_text("\n".join(lines), encoding="utf-8")
+    print("wrote paper/tables/tab_feature_list.tex")
+
+
 if __name__ == "__main__":
+    feature_list()
     data_sources()
     cleaning_and_balance()
     feature_groups()

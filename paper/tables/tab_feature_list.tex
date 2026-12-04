@@ -1,0 +1,90 @@
+\begin{longtable}{@{}rp{4.1cm}p{8.3cm}r@{}}
+\caption{The 57 lexical features of schema 2.0.0, computed on the canonical URL, with their univariate effect size (Cliff's $\delta$; positive: more typical of phishing).}\label{tab:feature-list}\\
+\toprule
+\# & Feature & Description & $\delta$ \\
+\midrule
+\endfirsthead
+\toprule
+\# & Feature & Description & $\delta$ \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{4}{@{}l}{\emph{Length}} \\
+1 & \texttt{url\_length} & Total character length of the submitted URL. & +0.37 \\
+2 & \texttt{hostname\_length} & Character length of the hostname. & +0.35 \\
+3 & \texttt{path\_length} & Character length of the path component. & +0.14 \\
+4 & \texttt{query\_length} & Character length of the query string. & +0.21 \\
+\multicolumn{4}{@{}l}{\emph{Character composition}} \\
+5 & \texttt{nb\_dots\_url} & Number of '.' characters in the full URL. & +0.47 \\
+6 & \texttt{nb\_dots\_hostname} & Number of '.' characters in the hostname. & +0.34 \\
+\multicolumn{4}{@{}l}{\emph{Host structure}} \\
+7 & \texttt{nb\_subdomain\_labels} & Estimated number of subdomain labels beyond registrable domain. & +0.34 \\
+\multicolumn{4}{@{}l}{\emph{Character composition}} \\
+8 & \texttt{nb\_hyphens\_url} & Number of '-' characters in the full URL. & +0.00 \\
+9 & \texttt{nb\_hyphens\_hostname} & Number of '-' characters in the hostname. & +0.15 \\
+10 & \texttt{nb\_underscores\_url} & Number of '\_' characters in the full URL. & +0.05 \\
+11 & \texttt{nb\_digits\_url} & Number of digit characters in the full URL. & +0.39 \\
+12 & \texttt{nb\_digits\_hostname} & Number of digit characters in the hostname. & +0.20 \\
+13 & \texttt{ratio\_digits\_url} & Share of digit characters in the full URL. & +0.39 \\
+14 & \texttt{ratio\_digits\_hostname} & Share of digit characters in the hostname. & +0.19 \\
+15 & \texttt{nb\_pct\_encoded} & Number of percent-encoded sequences (e.g. \%20). & +0.01 \\
+\multicolumn{4}{@{}l}{\emph{Scheme, path and query}} \\
+16 & \texttt{nb\_query\_params} & Number of query-string parameters. & +0.20 \\
+\multicolumn{4}{@{}l}{\emph{Character composition}} \\
+17 & \texttt{nb\_ampersand} & Number of '\&' characters in the full URL. & +0.11 \\
+18 & \texttt{nb\_at\_symbol} & Number of '@' characters (can hide the real host). & +0.04 \\
+\multicolumn{4}{@{}l}{\emph{Scheme, path and query}} \\
+19 & \texttt{nb\_double\_slash\_path} & Occurrences of '//' inside path/query (open-redirect style). & +0.01 \\
+20 & \texttt{path\_depth} & Number of path segments. & +0.26 \\
+\multicolumn{4}{@{}l}{\emph{Host structure}} \\
+21 & \texttt{has\_ip} & Hostname is an IPv4/IPv6 address instead of a domain name. & +0.02 \\
+22 & \texttt{has\_non\_standard\_port} & Explicit port that is not 80/443. & +0.00 \\
+\multicolumn{4}{@{}l}{\emph{Scheme, path and query}} \\
+23 & \texttt{is\_https} & Original submission used the https:// scheme. & -0.11 \\
+\multicolumn{4}{@{}l}{\emph{Host structure}} \\
+24 & \texttt{has\_credentials\_pattern} & Userinfo section contains 'user:password@'. & +0.00 \\
+\multicolumn{4}{@{}l}{\emph{Curated lexicons}} \\
+25 & \texttt{is\_shortener\_domain} & Domain appears on the documented URL-shortener list. & +0.01 \\
+\multicolumn{4}{@{}l}{\emph{Host structure}} \\
+26 & \texttt{has\_punycode} & Hostname contains punycode ('xn--') labels. & +0.00 \\
+\multicolumn{4}{@{}l}{\emph{Curated lexicons}} \\
+27 & \texttt{has\_suspicious\_tld} & TLD appears on the documented high-abuse TLD list. & +0.02 \\
+28 & \texttt{has\_executable\_extension} & Path ends with an executable/archive extension. & +0.00 \\
+\multicolumn{4}{@{}l}{\emph{Length}} \\
+29 & \texttt{has\_long\_hostname} & Hostname is 30 characters or longer. & +0.18 \\
+\multicolumn{4}{@{}l}{\emph{Curated lexicons}} \\
+30 & \texttt{nb\_suspicious\_tokens} & Count of generic security/urgency terms from the documented list. & +0.19 \\
+31 & \texttt{has\_brand\_token\_outside\_domain} & A known brand token appears in the URL but not in the registrable domain. & +0.06 \\
+\multicolumn{4}{@{}l}{\emph{Host structure}} \\
+32 & \texttt{nb\_hex\_labels\_hostname} & Hostname labels that are long hexadecimal strings. & +0.01 \\
+\multicolumn{4}{@{}l}{\emph{Character composition}} \\
+33 & \texttt{hostname\_entropy} & Shannon entropy of hostname characters (randomness indicator). & +0.30 \\
+34 & \texttt{nb\_slash\_url} & Number of '/' characters in the full URL. & +0.25 \\
+35 & \texttt{nb\_equal\_url} & Number of '=' characters (query assignments) in the URL. & +0.20 \\
+36 & \texttt{nb\_tilde\_url} & Number of '\textasciitilde{}' characters (often user home directories on shared hosting). & +0.01 \\
+37 & \texttt{nb\_special\_chars\_url} & Number of unusual punctuation characters such as ! * ' ( ) ; : + \$ , [ ] |. & +0.06 \\
+38 & \texttt{max\_char\_repeat} & Longest run of the same character repeated in a row. & +0.07 \\
+39 & \texttt{ratio\_upper\_path} & Share of upper-case letters in the path (random-looking paths mix case). & +0.06 \\
+\multicolumn{4}{@{}l}{\emph{Host structure}} \\
+40 & \texttt{tld\_token\_in\_subdomain} & A domain ending such as 'com' or 'net' appears as a subdomain label (e.g. paypal.com.example.net). & +0.07 \\
+41 & \texttt{has\_common\_tld} & The domain ends in a very common ending (.com, .org, .net, .edu, .gov). & -0.14 \\
+42 & \texttt{tld\_length} & Length of the domain ending (top-level domain). & -0.09 \\
+43 & \texttt{domain\_label\_length} & Length of the main domain name, without subdomains or ending. & -0.00 \\
+44 & \texttt{domain\_label\_has\_digit} & The main domain name contains a digit. & +0.04 \\
+45 & \texttt{domain\_label\_has\_hyphen} & The main domain name contains a hyphen. & +0.02 \\
+46 & \texttt{domain\_label\_vowel\_ratio} & Share of vowels among letters in the main domain name (random names have few). & -0.08 \\
+47 & \texttt{domain\_label\_max\_consonant\_run} & Longest run of consecutive consonants in the main domain name. & +0.03 \\
+\multicolumn{4}{@{}l}{\emph{Scheme, path and query}} \\
+48 & \texttt{http\_in\_path} & Times 'http' appears inside the path or query (an embedded second link). & +0.02 \\
+49 & \texttt{tld\_token\_in\_path} & A domain-like string such as '.com/' appears inside the path or query. & +0.06 \\
+50 & \texttt{has\_page\_extension} & Path ends with a server page extension such as .php or .html. & +0.17 \\
+51 & \texttt{is\_root\_path} & The URL points at a site's home page (no path or query). & -0.19 \\
+52 & \texttt{first\_dir\_length} & Length of the first folder name in the path. & +0.12 \\
+\multicolumn{4}{@{}l}{\emph{Word statistics}} \\
+53 & \texttt{nb\_host\_words} & Number of words in the hostname. & +0.36 \\
+54 & \texttt{longest\_host\_word} & Length of the longest word in the hostname. & +0.13 \\
+55 & \texttt{nb\_path\_words} & Number of words in the path and query. & +0.21 \\
+56 & \texttt{longest\_path\_word} & Length of the longest word in the path and query. & +0.29 \\
+57 & \texttt{avg\_path\_word\_length} & Average word length in the path and query. & +0.25 \\
+\end{longtable}
