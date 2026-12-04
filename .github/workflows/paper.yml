@@ -21,6 +21,8 @@ jobs:
           pip install "pandas==2.3.3"
           python paper/scripts/make_tables.py
           git diff --exit-code -- paper/tables
+      - name: Static checks (references, citations, figures, environments)
+        run: python paper/scripts/check_latex.py
       - name: Build PDF
         uses: xu-cheng/latex-action@v3
         with:
