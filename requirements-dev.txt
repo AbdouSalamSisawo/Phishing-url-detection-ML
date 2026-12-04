@@ -1,0 +1,3 @@
+# Test dependencies (the pinned research environment is in requirements.txt)
+-r requirements.txt
+pytest>=8,<10
