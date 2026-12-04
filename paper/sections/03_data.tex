@@ -1,0 +1,59 @@
+\section{Data}
+\label{sec:data}
+
+\subsection{Sources and provenance}
+\label{sec:data-sources}
+
+\Cref{tab:data-sources} lists the four sources. The only \emph{labelled} data is the phishing-URL corpus of \citet{hannousse2021}, as redistributed on Hugging Face (\texttt{pirocheto/phishing-url}, CC-BY-4.0). It combines phishing URLs from public feeds with legitimate URLs from crawls of popular sites. The release ships 11,430 URLs and 87 pre-computed features. \textbf{We discard all 87 features} and keep only the raw \texttt{url} and its \texttt{status} label. A model trained on the dataset's features could never be served, because the live API sees only a URL. Every feature is therefore recomputed by the application's own extractor (\cref{sec:method-features}).
+
+Two further sources are used \emph{for evaluation only} and never for training or model selection: the OpenPhish community feed \citep{openphish}, a recall probe on fresh phishing URLs from a different source and a later collection time, and the Majestic Million \citep{majestic}, a false-positive probe on the web's most-linked legitimate domains. The notebook downloads each file from its original source and compares its SHA-256 digest with the snapshot analysed here (retrieved 2026-10-29). All four files match.
+
+\begin{table}[t]
+  \centering\small
+  \caption{Data sources. Only the labelled corpus is used for training and model selection; the other two sources are evaluation-only probes.}
+  \label{tab:data-sources}
+  \input{tables/tab_data_sources}
+\end{table}
+
+\subsection{Cleaning}
+\label{sec:data-cleaning}
+
+The official train and test files are combined, because we define our own split (\cref{sec:method-protocol}) and, as \cref{sec:results-leakage} shows, the official split shares domains between its parts. The cleaning steps, in order (\cref{tab:cleaning}), are: (1)~normalise labels (\texttt{phishing}$\to$1, \texttt{legitimate}$\to$0); (2)~drop URLs longer than 2,048 characters, the limit the API enforces; (3)~drop URLs the production parser cannot parse; (4)~drop URLs whose canonical form carries both labels; and (5)~de-duplicate on the canonical form (case of scheme and host, \texttt{www.}, default port and trailing slash normalised). No record failed steps 1--4. De-duplication removed 227 records, leaving \textbf{11,203 URLs}.
+
+\begin{table}[t]
+  \centering\small
+  \caption{Cleaning flow.}
+  \label{tab:cleaning}
+  \input{tables/tab_cleaning}
+\end{table}
+
+\subsection{Exploratory analysis}
+\label{sec:data-eda}
+
+The cleaned corpus is close to balanced: 5,715 legitimate and 5,488 phishing URLs (\cref{tab:class-balance}). Real traffic is overwhelmingly legitimate, so precision in deployment will be lower than measured here \citep{axelsson2000}. We therefore use PR-AUC, which summarises precision and recall over all thresholds, as the primary metric (\cref{sec:method-protocol}). Phishing URLs are longer and more varied in length (\cref{fig:eda}a). They use different top-level domains (\cref{fig:eda}b) and are far more concentrated on a few domains (\cref{fig:eda}c): 42\% of phishing URLs but only 26\% of legitimate URLs belong to domains with five or more URLs, and the largest phishing domain contributes 307 URLs. This concentration is what makes random splits leak (\cref{sec:results-leakage}).
+
+Two observations from this stage shaped the rest of the study. First, \textbf{HTTPS is not a trust signal}. A third of phishing URLs use HTTPS, against 44\% of legitimate ones. Second, the corpus carries a \textbf{\texttt{www.} artefact}: 66.8\% of legitimate URLs but only 20.6\% of phishing URLs start with \texttt{www.}. This most likely reflects how the legitimate URLs were collected (crawling keeps \texttt{www.}) and not a property of phishing. It is also an edit an attacker can make for free. \Cref{sec:method-features,sec:results-robustness} show how we neutralise it and what that costs.
+
+\begin{table}[t]
+  \centering\small
+  \caption{Class balance, domain concentration, HTTPS use and the \texttt{www.} prefix by class (cleaned corpus).}
+  \label{tab:class-balance}
+  \input{tables/tab_class_balance}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \begin{minipage}[t]{0.32\linewidth}\centering
+    \includegraphics[width=\linewidth]{fig01_url_length_by_class}\\\small(a) URL length
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.32\linewidth}\centering
+    \includegraphics[width=\linewidth]{fig02_top_tlds_by_class}\\\small(b) Top-level domains
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.32\linewidth}\centering
+    \includegraphics[width=\linewidth]{fig03_domain_concentration}\\\small(c) URLs per domain
+  \end{minipage}
+  \caption{Exploratory analysis of the cleaned corpus by class.}
+  \label{fig:eda}
+\end{figure}
+
+\paragraph{Safety.} No phishing URL was visited at any stage. Any phishing URL quoted in this paper or the notebook is \emph{defanged} (\texttt{hxxp://example[.]com}) so that it cannot be followed.
