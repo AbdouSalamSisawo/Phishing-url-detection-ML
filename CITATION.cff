@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this research workspace, please cite it as below, and cite the dataset authors (see references)."
+title: "Lexical Phishing-URL Detection with Exact, Per-URL Explanations: the ThreatLens AI research workspace"
+type: software
+authors:
+  - family-names: Sisawo
+    given-names: Abdou Salam
+    affiliation: "School of Computing & Informatics, Albukhary International University"
+repository-code: "https://github.com/AbdouSalamSisawo/Phishing-url-detection-ML"
+version: "3.0.0"
+date-released: "2026-11-21"
+keywords:
+  - phishing detection
+  - URL classification
+  - explainable machine learning
+  - gradient boosting
+  - data leakage
+  - domain-grouped cross-validation
+references:
+  - type: article
+    title: "Towards benchmark datasets for machine learning based website phishing detection: An experimental study"
+    authors:
+      - family-names: Hannousse
+        given-names: Abdelhakim
+      - family-names: Yahiouche
+        given-names: Salima
+    journal: "Engineering Applications of Artificial Intelligence"
+    volume: 104
+    start: 104347
+    year: 2021
+    doi: "10.1016/j.engappai.2021.104347"
