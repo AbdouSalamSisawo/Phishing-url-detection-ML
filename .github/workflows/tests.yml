@@ -1,0 +1,26 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      # The pinned scientific stack the study and the exported model use (requirements.txt);
+      # notebook tooling is not needed for the tests.
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install $(grep -E '^(scikit-learn|numpy|pandas|scipy|joblib)==' requirements.txt) "pytest>=8,<10"
+      - name: Notebook is valid JSON with 65 cells
+        run: python -c "import json; nb = json.load(open('notebooks/threatlens_phishing_url_detection.ipynb', encoding='utf-8')); assert len(nb['cells']) == 65"
+      - name: Run tests
+        run: python -m pytest -q
