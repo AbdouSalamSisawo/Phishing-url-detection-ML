@@ -1,0 +1,28 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{URL-only detection is useful, but not sufficient on its own.}
+On unseen domains, a 0.6\,MB model that never contacts the destination ranks phishing above legitimate URLs with PR-AUC 0.945. It catches 86\% of phishing in the held-out set and 91\% of a fresh feed from another source (\RQ{1}, \RQ{4}). That is enough for an assistive screening tool that answers before a link is opened. It is not enough for automated blocking. At a realistic base rate, where legitimate links vastly outnumber phishing ones, even a 1--9\% false-positive rate would produce many more false alarms than true detections \citep{axelsson2000}. This is why the application presents scores as graded, explained evidence with an explicit uncertain band, not as verdicts. The balanced corpus cannot tell us the right operating threshold; that depends on the base rate and on the relative costs of the two errors in a particular deployment.
+
+\paragraph{Exact explanations need not cost accuracy.}
+Requiring exact, additive explanations usually means accepting a linear model or a bagged forest. Our results show that the restriction can be lifted for gradient-boosted trees, the strongest family here, provided that internal nodes are given their expected outputs (\RQ{2}). The decomposition is cheap (tens of milliseconds), and the application checks it on every request, so a library change that broke it would be detected rather than shown to users. Exact here means faithful to \emph{the model}. The explanations show what the model used, not what makes a URL malicious. A user who sees that a URL is flagged because of its many dots and hyphens learns what the model saw, not proof of intent.
+
+\paragraph{Evaluation protocol matters as much as model choice.}
+On this corpus the inflation from random or official splits (about 0.03 PR-AUC) is as large as the gap between the best and fourth-best tuned model (\RQ{3}). The same is likely to hold for other URL corpora with similar domain concentration. We recommend that URL-classification studies split by registrable domain, report the share of evaluation URLs on seen domains, and treat scores from random splits as upper bounds \citep{arp2022,kapoor2023}.
+
+\paragraph{Benchmarks can contain shortcuts.}
+The \texttt{www.} artefact shows how a benchmark's collection process can create a signal that has nothing to do with phishing, that a flexible model will exploit, and that an attacker can neutralise for free (\RQ{6}). Canonical features remove it at a small cost in cross-validated PR-AUC. That cost should be read as the part of the raw model's score that the shortcut was providing. Testing invariance to meaning-preserving edits is cheap and catches this kind of problem early. We suggest it as a routine check.
+
+\paragraph{What the model cannot see.}
+The dominant failure mode, short look-alike domains with clean vocabulary, is a limit of the input, not of the learner (\RQ{5}). Closing it needs information about which brands a domain might imitate (edit distance to a curated list of protected brands, homoglyph normalisation, combosquatting patterns), or signals that cannot be read from the URL, such as domain age, which the application has chosen not to query for privacy reasons.
+
+\subsection{Threats to validity}
+\label{sec:threats}
+
+\paragraph{Construct validity.} The labels come from the source corpus and were not re-verified. The out-of-source probes are \emph{proxies}: OpenPhish URLs are assumed to be phishing and Majestic domains legitimate, and neither sample was labelled by hand. The Majestic URLs are constructed home pages, which are easier than the deep legitimate URLs users actually receive.
+
+\paragraph{Internal validity.} Registrable domains are approximated with a short suffix list, not the full Public Suffix List, so a few groups may be merged or split incorrectly. That slightly weakens the leakage control. The feature schema used here (2.0.0) was designed after an earlier iteration of the study had evaluated a previous model on the same test partition. The design was guided by development-set experiments and error analysis, not by test scores, but the test set is no longer strictly untouched. The pre-registered selection rule and the repeated cross-validation limit, but do not remove, the effect of that history.
+
+\paragraph{External validity.} All labelled data comes from one public corpus collected around 2020 and balanced by design. Phishing changes over time, and the model will need periodic retraining. Its precision in deployment will be lower than measured here because the base rate is lower. The OpenPhish probe contains only 300 URLs from one snapshot.
+
+\paragraph{Conclusion validity.} There is a single development/test partition. Its sampling variance is reflected in the domain-cluster bootstrap intervals, and model selection rests on 15 repeated grouped folds with corrected tests. A different partition would still move the point estimates within those intervals, and on this partition the tree ensembles are tied on the test set (\cref{tab:all-models-test}). Robustness was tested against only three meaning-preserving edits. Adaptive attackers have many other options \citep{apruzzese2023}, which this study does not evaluate.
