@@ -1,0 +1,44 @@
+% Lexical phishing-URL detection with exact, per-URL explanations
+% Build: latexmk -pdf main.tex   (from this folder; see README.md)
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\graphicspath{{../reports/figures/}{../docs/images/}}
+\setlist{itemsep=2pt,topsep=4pt}
+
+% Consistent names for things the paper refers to often
+\newcommand{\rq}[1]{\textbf{RQ#1}}
+\newcommand{\feat}[1]{\texttt{#1}}
+\newcommand{\prauc}{PR-AUC}
+\newcommand{\hgb}{histogram gradient boosting}
+
+\title{Lexical Phishing-URL Detection with Exact, Per-URL Explanations:\\
+Domain-Disjoint Evaluation, a Crawl Artefact, and a Deployed Classifier}
+
+% TODO(authors): confirm the author list, order and contact details before submission.
+\author{Abdou Salam Sisawo \and ThreatLens AI research team\\[2pt]
+\small School of Computing \& Informatics, Albukhary International University, Alor Setar, Malaysia}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\end{document}

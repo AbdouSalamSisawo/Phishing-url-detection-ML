@@ -1,0 +1,33 @@
+name: manuscript
+
+on:
+  push:
+    branches: [main]
+    paths: ["paper/**", "reports/**", "docs/images/**", ".github/workflows/paper.yml"]
+  pull_request:
+    paths: ["paper/**", "reports/**", "docs/images/**"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tables are up to date with reports/tables
+        run: |
+          pip install "pandas==2.3.3"
+          python paper/scripts/make_tables.py
+          git diff --exit-code -- paper/tables
+      - name: Build PDF
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: paper
+          latexmk_use_lualatex: false
+      - uses: actions/upload-artifact@v4
+        with:
+          name: manuscript
+          path: paper/main.pdf
